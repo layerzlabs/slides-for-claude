@@ -359,10 +359,6 @@ def render_options_slide(slide, meta)
               <div class="s7-contact-url">#{h(meta.fetch('contact_url'))}</div>
               <div>#{h(meta.fetch('contact_email'))}</div>
             </div>
-            <div class="s7-qr">
-              <img class="s7-qr-img" src="#{h(meta.fetch('qr_image'))}" alt="QR code" />
-              <div class="s7-qr-label">Scan to start</div>
-            </div>
           </div>
         </div>
       </div>
@@ -380,11 +376,8 @@ def render_closing_slide(slide, meta)
           <div class="closing-bottom reveal d3">
             <div class="closing-contact">
               <div class="closing-role">#{h(slide.fetch('contact_label'))}:</div>
-              <div class="closing-email"><span>#{h(meta.fetch('contact_email'))}</span></div>
-            </div>
-            <div class="closing-qr">
-              <img class="closing-qr-img" src="#{h(meta.fetch('qr_image'))}" alt="QR code" />
-              <div class="closing-qr-label" style="color:var(--gold);font-weight:500;">#{h(meta.fetch('contact_url'))}</div>
+              <div class="closing-email">#{h(meta.fetch('contact_email'))}</div>
+              <div class="closing-url">#{h(meta.fetch('contact_url'))}</div>
             </div>
           </div>
         </div>
@@ -392,6 +385,248 @@ def render_closing_slide(slide, meta)
     </section>
   HTML
 end
+
+# ---- dataviz helpers ---------------------------------------------------------
+
+CHART_TONES = {
+  'gold'    => 'var(--gold)',
+  'neutral' => 'var(--txt-2)',
+  'muted'   => 'var(--txt-3)',
+}.freeze
+
+def chart_color(tone)
+  CHART_TONES[tone.to_s] || 'var(--txt-2)'
+end
+
+def fmt_num(v)
+  v.to_i.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\1 ').reverse
+end
+
+def render_chart_table(chart)
+  headers  = chart.fetch('headers')
+  rows     = chart.fetch('rows')
+  title_html = chart['title'] ? %(<div class="dv-chart-title">#{h(chart['title'])}</div>) : ''
+
+  th_cells = headers.map { |col| "<th>#{h(col)}</th>" }.join
+  tr_rows  = rows.map do |row|
+    cls = case row['style']
+          when 'subtotal' then ' class="dv-row-subtotal"'
+          when 'total'    then ' class="dv-row-total"'
+          when 'muted'    then ' class="dv-row-muted"'
+          else ''
+          end
+    tds = row.fetch('values').map { |v| "<td>#{h(v.to_s)}</td>" }.join
+    "<tr#{cls}><th scope=\"row\">#{h(row.fetch('label'))}</th>#{tds}</tr>"
+  end.join
+
+  <<~HTML
+    <div class="dv-chart dv-table-wrap">
+      #{title_html}
+      <table class="dv-table">
+        <thead><tr>#{th_cells}</tr></thead>
+        <tbody>#{tr_rows}</tbody>
+      </table>
+    </div>
+  HTML
+end
+
+def render_chart_bars(chart)
+  bars  = chart.fetch('bars')
+  max_v = bars.map { |b| b.fetch('value').to_f.abs }.max.to_f
+  unit  = chart['unit'] || ''
+  title_html = chart['title'] ? %(<div class="dv-chart-title">#{h(chart['title'])}</div>) : ''
+
+  items = bars.map do |bar|
+    pct   = max_v > 0 ? (bar.fetch('value').to_f.abs / max_v * 100).round(1) : 0
+    color = chart_color(bar['tone'])
+    val_label = "#{fmt_num(bar.fetch('value').to_f.abs)}#{unit}"
+    <<~HTML
+      <div class="dv-bar-row">
+        <span class="dv-bar-label">#{h(bar.fetch('label'))}</span>
+        <div class="dv-bar-track">
+          <div class="dv-bar-fill" style="--w:#{pct}%; background:#{color};"></div>
+        </div>
+        <span class="dv-bar-val" style="color:#{color};">#{h(val_label)}</span>
+      </div>
+    HTML
+  end.join
+
+  <<~HTML
+    <div class="dv-chart dv-bars-wrap">
+      #{title_html}
+      <div class="dv-bars">#{items}</div>
+    </div>
+  HTML
+end
+
+def render_chart_line(chart)
+  points    = chart.fetch('points')
+  vals      = points.map { |p| p.fetch('value').to_f }
+  min_v     = vals.min
+  max_v     = vals.max
+  span      = (max_v - min_v).nonzero? || 1.0
+  lo        = min_v - span * 0.12
+  hi        = max_v + span * 0.12
+  range     = hi - lo
+  zero_line = chart.fetch('zero_line', false)
+  unit      = chart['unit'] || ''
+
+  w = 460; h_svg = 200
+  pad_l = 20; pad_r = 20; pad_t = 38; pad_b = 32
+  plot_w = w - pad_l - pad_r
+  plot_h = h_svg - pad_t - pad_b
+  n = points.length
+
+  y_for = ->(v) { pad_t + plot_h - ((v - lo) / range * plot_h) }
+  x_for = ->(i) { pad_l + (n > 1 ? i.to_f / (n - 1) * plot_w : plot_w / 2.0) }
+
+  grid_svg = (1..3).map { |i|
+    gy = (pad_t + plot_h * i / 4.0).round(1)
+    %(<line class="dv-line-grid" x1="#{pad_l}" y1="#{gy}" x2="#{w - pad_r}" y2="#{gy}" />)
+  }.join
+
+  zero_svg = ''
+  if zero_line && lo < 0 && hi > 0
+    zy = y_for.call(0).round(1)
+    zero_svg = %(<line class="dv-line-zero" x1="#{pad_l}" y1="#{zy}" x2="#{w - pad_r}" y2="#{zy}" />)
+  end
+
+  coords = points.each_with_index.map { |pt, i| [x_for.call(i).round(1), y_for.call(pt.fetch('value').to_f).round(1)] }
+  path_d = coords.each_with_index.map { |(cx, cy), i| "#{i == 0 ? 'M' : 'L'}#{cx},#{cy}" }.join(' ')
+  bottom_y = (pad_t + plot_h).round(1)
+  area_d   = path_d + " L#{coords.last[0]},#{bottom_y} L#{coords.first[0]},#{bottom_y} Z"
+
+  grad_id = "dvlg#{chart.object_id.abs}"
+
+  dots = coords.each_with_index.map do |(cx, cy), i|
+    v = vals[i]
+    raw = fmt_num(v.to_i)
+    val_str = (v >= 0 ? "+#{raw}" : raw.to_s) + unit
+    above = cy > pad_t + plot_h * 0.45
+    lbl_y = above ? (cy - 12).round(1) : (cy + 17).round(1)
+    tip = "#{points[i].fetch('label')}: #{val_str}"
+    <<~SVG
+      <g class="dv-line-point" data-tip="#{h(tip)}">
+        <circle class="dv-line-dot-ring" cx="#{cx}" cy="#{cy}" r="8" />
+        <circle class="dv-line-dot" cx="#{cx}" cy="#{cy}" r="3.5" />
+        <text class="dv-line-val" x="#{cx}" y="#{lbl_y}" text-anchor="middle">#{h(val_str)}</text>
+        <title>#{h(tip)}</title>
+      </g>
+    SVG
+  end.join
+
+  xlabels = coords.each_with_index.map do |(cx, _), i|
+    "<text class=\"dv-line-xlabel\" x=\"#{cx}\" y=\"#{h_svg - 5}\" text-anchor=\"middle\">#{h(points[i].fetch('label'))}</text>"
+  end.join
+
+  title_html = chart['title'] ? %(<div class="dv-chart-title">#{h(chart['title'])}</div>) : ''
+
+  <<~HTML
+    <div class="dv-chart dv-line-wrap">
+      #{title_html}
+      <svg class="dv-line-svg" viewBox="0 0 #{w} #{h_svg}">
+        <defs>
+          <linearGradient id="#{grad_id}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.4"/>
+            <stop offset="60%" stop-color="var(--gold)" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        #{grid_svg}
+        <path class="dv-line-area" d="#{area_d}" fill="url(##{grad_id})" />
+        #{zero_svg}
+        <path class="dv-line-path" d="#{path_d}" />
+        #{dots}
+        #{xlabels}
+      </svg>
+    </div>
+  HTML
+end
+
+def render_chart_share(chart)
+  segments = chart.fetch('segments')
+  total    = segments.sum { |s| s.fetch('value').to_f }
+  r = 52; cx = 70; cy = 70
+  circ  = 2 * Math::PI * r
+  offset = 0.0
+
+  dominant  = segments.max_by { |s| s.fetch('value').to_f }
+  dom_pct   = (dominant.fetch('value').to_f / total * 100).round(0)
+  dom_color = chart_color(dominant['tone'])
+
+  segs_svg = segments.map do |seg|
+    pct     = seg.fetch('value').to_f / total
+    dash    = (pct * circ).round(2)
+    gap     = (circ - dash).round(2)
+    rot     = -90 + (offset / total * 360)
+    color   = chart_color(seg['tone'])
+    seg_pct = (seg.fetch('value').to_f / total * 100).round(0)
+    tip     = "#{h(seg.fetch('label'))} : #{seg_pct}%"
+    offset += seg.fetch('value').to_f
+    %(<circle class="dv-share-seg" r="#{r}" cx="#{cx}" cy="#{cy}" stroke="#{color}" stroke-dasharray="#{dash} #{gap}" transform="rotate(#{rot.round(2)}, #{cx}, #{cy})" data-tip="#{tip}"><title>#{tip}</title></circle>)
+  end.join
+
+  legend = segments.map do |seg|
+    pct_label = (seg.fetch('value').to_f / total * 100).round(0)
+    color = chart_color(seg['tone'])
+    <<~HTML
+      <div class="dv-share-legend-item">
+        <span class="dv-share-dot" style="background:#{color};"></span>
+        <span class="dv-share-lbl">#{h(seg.fetch('label'))}</span>
+        <span class="dv-share-pct" style="color:#{color};">#{pct_label}%</span>
+      </div>
+    HTML
+  end.join
+
+  title_html = chart['title'] ? %(<div class="dv-chart-title">#{h(chart['title'])}</div>) : ''
+  hole_r = (r * 0.54).round
+
+  <<~HTML
+    <div class="dv-chart dv-share-wrap">
+      #{title_html}
+      <div class="dv-share-inner">
+        <svg class="dv-share-svg" viewBox="0 0 140 140">
+          <circle class="dv-share-bg" r="#{r}" cx="#{cx}" cy="#{cy}" />
+          #{segs_svg}
+          <circle class="dv-share-hole" r="#{hole_r}" cx="#{cx}" cy="#{cy}" />
+          <text class="dv-share-center-pct" x="#{cx}" y="#{cy - 4}" text-anchor="middle" style="fill:#{dom_color};">#{dom_pct}%</text>
+          <text class="dv-share-center-lbl" x="#{cx}" y="#{cy + 13}" text-anchor="middle">#{h(dominant.fetch('label'))}</text>
+        </svg>
+        <div class="dv-share-legend">#{legend}</div>
+      </div>
+    </div>
+  HTML
+end
+
+def render_dataviz_slide(slide)
+  charts = slide.fetch('charts')
+  charts_html = charts.map { |c|
+    case c.fetch('kind')
+    when 'table' then render_chart_table(c)
+    when 'bars'  then render_chart_bars(c)
+    when 'line'  then render_chart_line(c)
+    when 'share' then render_chart_share(c)
+    else raise "Unknown chart kind: #{c.fetch('kind')}"
+    end
+  }.join
+
+  grid_mod = charts.length == 1 ? 'dv-single' : 'dv-multi'
+
+  <<~HTML
+    <section class="slide #{slide.fetch('classes', []).join(' ')}" id="#{h(slide.fetch('id'))}">
+      <div class="slide-content">
+        <div class="content-inner">
+          <div class="slide-label reveal d1">#{h(slide.fetch('label'))}</div>
+          <h2 class="slide-title reveal d2">#{h(slide.fetch('title'))}</h2>
+          #{render_gold_bar}
+          <div class="dv-grid #{grid_mod} reveal d3">#{charts_html}</div>
+        </div>
+      </div>
+    </section>
+  HTML
+end
+
+# ---- slide dispatch ----------------------------------------------------------
 
 sections = slides.map do |slide|
   case slide.fetch('type')
@@ -401,8 +636,9 @@ sections = slides.map do |slide|
   when 'feature_screenshot' then render_feature_screenshot_slide(slide)
   when 'comparison' then render_comparison_slide(slide)
   when 'solves' then render_solves_slide(slide)
-  when 'options' then render_options_slide(slide, meta)
-  when 'closing' then render_closing_slide(slide, meta)
+  when 'options'  then render_options_slide(slide, meta)
+  when 'dataviz'  then render_dataviz_slide(slide)
+  when 'closing'  then render_closing_slide(slide, meta)
   else
     raise "Unknown slide type: #{slide.fetch('type')}"
   end
@@ -419,7 +655,7 @@ html = <<~HTML
     <link rel="icon" href="#{h(meta.fetch('brand_logo'))}" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./presentation.css" />
   </head>
   <body>
@@ -577,6 +813,27 @@ html = <<~HTML
           }
         });
       });
+
+      // Data tooltip
+      (function() {
+        var tip = document.createElement('div');
+        tip.id = 'dv-tip';
+        document.body.appendChild(tip);
+        document.querySelectorAll('[data-tip]').forEach(function(el) {
+          el.style.cursor = 'default';
+          el.addEventListener('mouseenter', function() {
+            tip.textContent = el.dataset.tip;
+            tip.classList.add('dv-tip-on');
+          });
+          el.addEventListener('mousemove', function(e) {
+            tip.style.left = (e.clientX + 14) + 'px';
+            tip.style.top  = (e.clientY - 38) + 'px';
+          });
+          el.addEventListener('mouseleave', function() {
+            tip.classList.remove('dv-tip-on');
+          });
+        });
+      })();
 
       updateUI();
       if (slides[0]) slides[0].classList.add('visible');

@@ -13,13 +13,10 @@ meta:
   brand_logo: "./assets/logo.svg"
   contact_email: "jane@acme.example"
   contact_url: "acme.example"
-  qr_image: "./assets/qr.svg"
 
 slides:
   - type: title
     id: s1
-    classes:
-      - excel-grid
     eyebrow: "Series A · March 2026"
     title: "Computer Vision"
     title_highlight: "for Physical Retail"
@@ -229,8 +226,6 @@ slides:
 
   - type: closing
     id: s8
-    classes:
-      - excel-grid
     label: "Q & A"
     title: "How could this work<br>for your stores?"
     contact_label: "Reach out after this call"

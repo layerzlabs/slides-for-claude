@@ -1,2 +1,4 @@
 .DS_Store
 *.rendered.html
+presentations/*
+!presentations/.gitkeep

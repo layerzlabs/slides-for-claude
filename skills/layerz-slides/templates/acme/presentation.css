@@ -19,7 +19,7 @@
   --txt-3: #94A3B8;
   --bdr: rgba(255, 255, 255, 0.08);
   --bdr-g: rgba(129, 140, 248, 0.25);
-  --font-title: 'Playfair Display', serif;
+  --font-title: 'DM Serif Display', serif;
   --font-body: 'Inter', sans-serif;
   --font-label: 'Noto Sans', sans-serif;
   --font-numeric: 'Noto Sans Mono', monospace;
@@ -97,24 +97,6 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 auto;
 }
 
-.excel-grid::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-  background-size: 80px 80px;
-}
-
-.excel-grid .slide-content,
-.excel-grid .title-body,
-.excel-grid .orb {
-  position: relative;
-  z-index: 2;
-}
 
 #progress {
   position: fixed;
@@ -1171,27 +1153,6 @@ body.on-light-slide .nav-btn:hover {
   margin-top: clamp(0.6rem, 1.3vw, 1rem);
 }
 
-.s7-qr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-}
-
-.s7-qr-img {
-  width: clamp(46px, 5vw, 66px);
-  height: clamp(46px, 5vw, 66px);
-  border-radius: 6px;
-  display: block;
-}
-
-.s7-qr-label {
-  font-family: var(--font-numeric);
-  font-size: var(--sz-lbl);
-  color: var(--txt-3);
-  text-align: center;
-}
-
 .s7-contact {
   font-family: var(--font-numeric);
   font-size: var(--sz-sm);
@@ -1215,10 +1176,6 @@ body.on-light-slide .nav-btn:hover {
 }
 
 .closing-bottom {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
   margin-top: clamp(1.2rem, 2.8vw, 2.4rem);
   padding-top: clamp(0.8rem, 1.8vw, 1.4rem);
   border-top: 1px solid var(--bdr-g);
@@ -1242,25 +1199,11 @@ body.on-light-slide .nav-btn:hover {
   margin-top: 0.3rem;
 }
 
-.closing-qr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(0.4rem, 0.8vw, 0.6rem);
-}
-
-.closing-qr-img {
-  width: clamp(110px, 14vw, 170px);
-  height: clamp(110px, 14vw, 170px);
-  border-radius: 10px;
-  display: block;
-}
-
-.closing-qr-label {
-  font-family: var(--font-numeric);
-  font-size: var(--sz-lbl);
-  color: var(--txt-3);
-  text-align: center;
+.closing-url {
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  color: var(--gold);
+  font-weight: 500;
+  margin-top: 0.15rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1294,4 +1237,299 @@ body.on-light-slide .nav-btn:hover {
   #slide-dots {
     display: none;
   }
+}
+
+/* ============================================================
+   Dataviz — table, bars, line, share
+   ============================================================ */
+
+.dv-grid {
+  display: flex;
+  gap: var(--gap);
+  align-items: start;
+  width: 100%;
+}
+
+.dv-grid.dv-single .dv-chart { flex: 1; }
+.dv-grid.dv-multi  .dv-chart { flex: 1; min-width: 0; }
+
+.dv-chart-title {
+  font-family: var(--font-label);
+  font-size: var(--sz-lbl);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  margin-bottom: clamp(0.4rem, 0.8vw, 0.65rem);
+}
+
+/* -- Table ----------------------------------------------------------------- */
+
+.dv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-numeric);
+  font-size: var(--sz-sm);
+}
+
+.dv-table thead tr { border-bottom: 1px solid var(--bdr-g); }
+
+.dv-table thead th {
+  padding: 0.28rem 0.55rem;
+  text-align: right;
+  font-weight: 600;
+  color: var(--txt-3);
+  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: var(--sz-lbl);
+}
+
+.dv-table thead th:first-child { text-align: left; }
+
+.dv-table tbody tr { border-bottom: 1px solid var(--bdr); }
+.dv-table tbody tr:hover { background: var(--gold-dim); }
+
+.dv-table tbody th {
+  padding: 0.3rem 0.55rem;
+  text-align: left;
+  font-weight: 400;
+  color: var(--txt-2);
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+
+.dv-table tbody td {
+  padding: 0.3rem 0.55rem;
+  text-align: right;
+  color: var(--txt-2);
+}
+
+.dv-table .dv-row-subtotal th,
+.dv-table .dv-row-subtotal td {
+  font-weight: 600;
+  color: var(--txt-1);
+  border-top: 1px solid var(--bdr-g);
+}
+
+.dv-table .dv-row-total th,
+.dv-table .dv-row-total td {
+  font-weight: 700;
+  color: var(--gold);
+  border-top: 2px solid var(--gold-border);
+  padding-top: 0.45rem;
+}
+
+.dv-table .dv-row-muted th,
+.dv-table .dv-row-muted td {
+  color: var(--txt-3);
+  font-style: italic;
+}
+
+/* -- Bars ------------------------------------------------------------------ */
+
+.dv-bars {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1vw, 0.85rem);
+}
+
+.dv-bar-row {
+  display: grid;
+  grid-template-columns: clamp(50px, 8vw, 72px) 1fr clamp(52px, 8vw, 80px);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dv-bar-label {
+  font-family: var(--font-label);
+  font-size: var(--sz-lbl);
+  color: var(--txt-3);
+  text-align: right;
+}
+
+.dv-bar-track {
+  height: clamp(10px, 1.4vw, 16px);
+  background: var(--bdr);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.dv-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 100px;
+  transition: width 1.1s var(--ease-expo);
+}
+
+.slide.visible .dv-bar-fill { width: var(--w); }
+
+.dv-bar-val {
+  font-family: var(--font-numeric);
+  font-size: var(--sz-sm);
+  font-weight: 500;
+}
+
+/* -- Line ------------------------------------------------------------------ */
+
+.dv-line-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.dv-line-grid {
+  stroke: var(--bdr);
+  stroke-width: 0.6;
+}
+
+.dv-line-path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px var(--gold));
+}
+
+.dv-line-area { opacity: 0.75; }
+
+.dv-line-dot-ring {
+  fill: var(--gold);
+  opacity: 0.15;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.dv-line-point:hover .dv-line-dot-ring { opacity: 0.35; }
+
+.dv-line-dot {
+  fill: var(--gold);
+  stroke: var(--bg-1);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px var(--gold));
+}
+
+.dv-line-zero {
+  stroke: var(--txt-3);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.45;
+}
+
+.dv-line-val {
+  fill: var(--txt-1);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dv-line-xlabel {
+  fill: var(--txt-3);
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* -- Share / Donut --------------------------------------------------------- */
+
+.dv-share-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+
+.dv-share-svg {
+  width: clamp(140px, 22vw, 200px);
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.dv-share-bg {
+  fill: none;
+  stroke: var(--bdr);
+  stroke-width: 22;
+}
+
+.dv-share-seg {
+  fill: none;
+  stroke-width: 22;
+  transition: opacity 0.2s, filter 0.2s;
+  cursor: pointer;
+}
+
+.dv-share-seg:hover {
+  opacity: 0.82;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.dv-share-hole { fill: var(--bg-1); }
+.slide-light .dv-share-hole { fill: #EDF6F5; }
+
+.dv-share-center-pct {
+  font-family: var(--font-numeric);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dv-share-center-lbl {
+  fill: var(--txt-3);
+  font-family: var(--font-label);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dv-share-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.dv-share-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--sz-sm);
+}
+
+.dv-share-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dv-share-lbl { color: var(--txt-2); flex: 1; }
+
+.dv-share-pct {
+  font-family: var(--font-numeric);
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+}
+
+/* Tooltip */
+
+#dv-tip {
+  position: fixed;
+  pointer-events: none;
+  padding: 0.3rem 0.7rem;
+  background: var(--bg-2);
+  border: 1px solid var(--bdr-g);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--txt-1);
+  font-family: var(--font-numeric);
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 9999;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+
+#dv-tip.dv-tip-on { opacity: 1; }
+
+@media (max-width: 750px) {
+  .dv-grid { flex-direction: column; }
 }

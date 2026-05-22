@@ -19,7 +19,6 @@ meta:
   brand_logo: "./assets/logo.svg"
   contact_email: "jane@demo.example"
   contact_url: "demo.example"
-  qr_image: "./assets/qr.png"
 
 slides:
   - type: title

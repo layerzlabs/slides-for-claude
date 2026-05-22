@@ -1,12 +1,12 @@
 # Slide Types Reference
 
-8 slide types, closed list. Every field below is required unless marked **optional**.
+9 slide types, closed list. Every field below is required unless marked **optional**.
 
 Common to every slide:
 
 - `type` — one of the 8 names below
 - `id` — HTML id (e.g. `s1`, `s2`, …). **optional** but recommended for anchor links
-- `classes` — array of CSS classes applied to the `<section>`. **optional**. Common values: `excel-grid` (grid background), `slide-light` (light theme variant)
+- `classes` — array of CSS classes applied to the `<section>`. **optional**. Common value: `slide-light` (light theme variant)
 
 ## `meta` (top-level, required once per deck)
 
@@ -24,7 +24,6 @@ meta:
   brand_logo: string         # relative path to brand logo (svg/png)
   contact_email: string
   contact_url: string        # shown in closing slide & options footer
-  qr_image: string           # relative path to QR code PNG
 ```
 
 All paths are relative to `presentation.yml`. Keep everything inside `./assets/`.
@@ -262,3 +261,95 @@ Final Q&A slide. The `title` field supports `<br>` for line breaks (unique to th
 ```
 
 Fields: `label`, `title`, `contact_label`. The footer uses `meta.contact_email`, `meta.contact_url`, `meta.qr_image`.
+
+---
+
+## 9. `dataviz`
+
+Financial data visualization slide. Contains 1–4 charts arranged in a flex row. Use 1 chart for full-width, 2 for side-by-side.
+
+```yaml
+- type: dataviz
+  id: s5
+  label: "Compte de résultat"
+  title: "P&L simplifié 2026 – 2028"
+  charts:
+    - kind: table
+      ...
+    - kind: bars
+      ...
+```
+
+`label`, `title`, and `charts` are required. Each entry in `charts` requires a `kind` field.
+
+---
+
+### `kind: table`
+
+P&L-style table with styled row variants.
+
+```yaml
+- kind: table
+  title: "P&L 2026–2028"         # optional
+  headers: ["", "2026", "2027", "2028"]
+  rows:
+    - { label: "CA Total",     values: ["36K€", "2 544K€", "11 275K€"], style: subtotal }
+    - { label: "Marge brute",  values: ["21K€", "1 479K€",  "6 554K€"], style: subtotal }
+    - { label: "Coûts logist", values: ["-13K€", "-887K€", "-3 932K€"], style: muted }
+    - { label: "EBITDA",       values: ["-104K€", "+392K€", "+5 121K€"], style: total }
+```
+
+`style` values (all **optional**): `subtotal` (bold, separator line), `total` (accent color, double border), `muted` (italic, dimmed). Omit for a plain row.
+
+---
+
+### `kind: bars`
+
+Horizontal bar chart. Bar widths are normalized to the largest value.
+
+```yaml
+- kind: bars
+  title: "Croissance du CA"   # optional
+  unit: "K€"                  # optional, appended to value labels
+  bars:
+    - { label: "2026", value: 36,    tone: muted }
+    - { label: "2027", value: 2544,  tone: neutral }
+    - { label: "2028", value: 11275, tone: gold }
+```
+
+`tone` values: `gold` (accent), `neutral` (default text color), `muted` (dimmed). Bars animate in on scroll.
+
+---
+
+### `kind: line`
+
+SVG line chart with optional zero-crossing dashed line.
+
+```yaml
+- kind: line
+  title: "EBITDA annuel"   # optional
+  unit: "K€"               # optional, appended to point labels
+  zero_line: true          # optional — draws a dashed baseline at y=0
+  points:
+    - { label: "2026", value: -104 }
+    - { label: "2027", value: 392 }
+    - { label: "2028", value: 5121 }
+```
+
+`value` is a number (integer or float). Positive values are prefixed with `+` in the label. `zero_line` only renders if values span both negative and positive.
+
+---
+
+### `kind: share`
+
+SVG donut chart with inline legend.
+
+```yaml
+- kind: share
+  title: "Mix CA 2028"   # optional
+  segments:
+    - { label: "Abonnements", value: 56, tone: gold }
+    - { label: "Logistique",  value: 44, tone: neutral }
+```
+
+`value` is any positive number; the renderer computes percentages from the total. `tone` values: `gold`, `neutral`, `muted`.
