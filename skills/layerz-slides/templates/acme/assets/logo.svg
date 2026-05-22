@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <rect width="200" height="60" rx="8" fill="#0F172A"/>
+  <text x="100" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#818cf8" letter-spacing="2">ACME</text>
+  <text x="100" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#CBD5E1" letter-spacing="3">VISION</text>
+</svg>

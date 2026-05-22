@@ -1,0 +1,12 @@
+{
+  "name": "layerz-slides",
+  "version": "0.1.0",
+  "description": "Generate self-contained HTML presentations from YAML + CSS",
+  "author": {
+    "name": "Layerz Labs",
+    "email": "anthony.barbey@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["slides", "presentation", "html", "yaml", "pitch-deck"],
+  "homepage": "https://github.com/layerzlabs/slides-for-claude"
+}

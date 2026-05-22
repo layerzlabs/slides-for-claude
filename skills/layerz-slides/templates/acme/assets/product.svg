@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0F172A"/>
+  <rect x="0" y="0" width="800" height="60" fill="#1E293B"/>
+  <circle cx="30" cy="30" r="6" fill="#ef4444"/>
+  <circle cx="55" cy="30" r="6" fill="#f59e0b"/>
+  <circle cx="80" cy="30" r="6" fill="#22c55e"/>
+  <text x="120" y="36" font-family="Inter, sans-serif" font-size="14" fill="#94A3B8">acme.vision/dashboard</text>
+  <rect x="40" y="100" width="220" height="120" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="130" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">SHELF GAPS — LIVE</text>
+  <text x="60" y="175" font-family="Inter, sans-serif" font-size="42" font-weight="700" fill="#818cf8">17</text>
+  <text x="60" y="200" font-family="Inter, sans-serif" font-size="11" fill="#CBD5E1">across 12 stores · last 5 min</text>
+  <rect x="290" y="100" width="220" height="120" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="310" y="130" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">RESOLVED TODAY</text>
+  <text x="310" y="175" font-family="Inter, sans-serif" font-size="42" font-weight="700" fill="#22c55e">142</text>
+  <text x="310" y="200" font-family="Inter, sans-serif" font-size="11" fill="#CBD5E1">avg resolution · 8 min</text>
+  <rect x="540" y="100" width="220" height="120" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="560" y="130" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">REVENUE IMPACT</text>
+  <text x="560" y="175" font-family="Inter, sans-serif" font-size="42" font-weight="700" fill="#a5b4fc">$28K</text>
+  <text x="560" y="200" font-family="Inter, sans-serif" font-size="11" fill="#CBD5E1">recovered · this week</text>
+  <rect x="40" y="250" width="720" height="220" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="60" y="280" font-family="Inter, sans-serif" font-size="13" fill="#CBD5E1">ALERTS QUEUE</text>
+  <line x1="60" y1="300" x2="740" y2="300" stroke="#334155"/>
+  <circle cx="75" cy="325" r="4" fill="#ef4444"/>
+  <text x="90" y="330" font-family="Inter, sans-serif" font-size="12" fill="#F1F5F9">Store #142 · Aisle 3 · Premium yogurt 200g</text>
+  <text x="650" y="330" font-family="Inter, sans-serif" font-size="11" fill="#94A3B8">2 min ago</text>
+  <circle cx="75" cy="355" r="4" fill="#f59e0b"/>
+  <text x="90" y="360" font-family="Inter, sans-serif" font-size="12" fill="#F1F5F9">Store #087 · Aisle 7 · Coffee 1kg</text>
+  <text x="650" y="360" font-family="Inter, sans-serif" font-size="11" fill="#94A3B8">4 min ago</text>
+  <circle cx="75" cy="385" r="4" fill="#818cf8"/>
+  <text x="90" y="390" font-family="Inter, sans-serif" font-size="12" fill="#F1F5F9">Store #203 · Aisle 12 · Pet food large</text>
+  <text x="650" y="390" font-family="Inter, sans-serif" font-size="11" fill="#94A3B8">5 min ago</text>
+  <circle cx="75" cy="415" r="4" fill="#22c55e"/>
+  <text x="90" y="420" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">Store #142 · Aisle 5 · Resolved by associate</text>
+  <text x="650" y="420" font-family="Inter, sans-serif" font-size="11" fill="#94A3B8">8 min ago</text>
+  <text x="400" y="490" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#475569" letter-spacing="3">PLACEHOLDER MOCKUP</text>
+</svg>

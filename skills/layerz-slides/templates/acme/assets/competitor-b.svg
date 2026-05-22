@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60">
+  <rect width="120" height="60" rx="6" fill="#334155"/>
+  <text x="60" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#CBD5E1">RetailCV</text>
+  <text x="60" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#94A3B8" letter-spacing="2">INCUMBENT</text>
+</svg>

@@ -1,0 +1,236 @@
+meta:
+  title: "Computer Vision for Physical Retail"
+  page_title: "Acme Vision — Series A 2026"
+  description: "Acme Vision Series A pitch — sample deck for Layerz Slides"
+  deck_name: "Acme Vision"
+  event_date: "March 2026"
+  presenter:
+    name: "Jane Doe"
+    role_lines:
+      - "Founder & CEO, Acme Vision"
+      - "Ex-VP Ops, RetailCo"
+    photo: "./assets/portrait.svg"
+  brand_logo: "./assets/logo.svg"
+  contact_email: "jane@acme.example"
+  contact_url: "acme.example"
+  qr_image: "./assets/qr.svg"
+
+slides:
+  - type: title
+    id: s1
+    classes:
+      - excel-grid
+    eyebrow: "Series A · March 2026"
+    title: "Computer Vision"
+    title_highlight: "for Physical Retail"
+    subtitle: "What store managers actually see — in real time"
+
+  - type: landscape
+    id: s2
+    classes:
+      - slide-light
+    label: "The Landscape"
+    title: "Retail analytics adoption is stuck"
+    left:
+      label: "Stores without analytics"
+      number: "87%"
+      sublabel: "Of physical retail locations globally"
+      source: "NRF Retail Report, 2025"
+      tone: muted
+    right:
+      label: "Stores with deployed CV"
+      number: "12%"
+      sublabel: "Production AI vision deployments"
+      source: "McKinsey Retail Tech Survey, 2025"
+      tone: gold
+    adoption_label: "Adoption by retailer size"
+    adoption_rows:
+      - label: "Enterprise (>500 stores)"
+        value: 35
+        tone: gold
+      - label: "Mid-market (50-500 stores)"
+        value: 14
+        tone: neutral
+      - label: "SMB (<50 stores)"
+        value: 4
+        tone: neutral
+    insight: "The barrier isn't tech. It's cost-per-store to install and operate."
+
+  - type: journey
+    id: s3
+    classes:
+      - slide-light
+    label: "Category Evolution"
+    title: "From counters to predictive merchandising"
+    stages:
+      - era: "2010 → 2017"
+        name: "Foot traffic counters"
+        tag: "Solved"
+        tag_kind: done
+        items:
+          - "Door sensors and beam counters"
+          - "Daily traffic reports"
+          - "Conversion rate calculations"
+      - era: "2018 → 2024"
+        name: "Heatmaps & dwell time"
+        current: true
+        tag: "Standard today"
+        tag_kind: here
+        items:
+          - "Ceiling cameras with zone analytics"
+          - "Dwell time and bounce metrics"
+          - "Manual ops review weekly"
+      - era: "2026 →"
+        name: "AI behavior analytics"
+        tag: "Acme is here"
+        tag_kind: future
+        items:
+          - "Real-time shelf-gap detection"
+          - "Conversion-intent prediction"
+          - "Auto-prioritized alerts to staff"
+    note: "Each wave took ~8 years. AI compresses the next one to ~2."
+
+  - type: feature_screenshot
+    id: s4
+    classes:
+      - slide-light
+    label: "Live in 12 pilot stores · Q1 2026"
+    title: "Real-time shelf gap detection"
+    image: "./assets/product.svg"
+    image_alt: "Acme Vision dashboard mockup"
+    bullets:
+      - "Edge box scans every aisle 4x per minute, no cloud roundtrip."
+      - "Alert latency under 30 seconds — store associate gets a phone ping."
+      - "Plug & play install in under 30 minutes per store. No IT integration."
+      - "GDPR-ready: no face data ever leaves the store. Aggregate metrics only."
+    contrast_lead: "The only solution that works offline, end-to-end."
+    contrast_strong: "And the only one that survives a power blip."
+
+  - type: comparison
+    id: s5
+    classes:
+      - slide-light
+    label: "How we compare"
+    title: "Same use case. Different depth."
+    prompt_label: "The same brief"
+    prompt_copy_label: "Copy"
+    prompt: "Detect shelf gaps across 200 stores, prioritize by revenue impact, and alert the right manager within 60 seconds — without sending any face data to the cloud."
+    columns:
+      - name: "Generic CV API"
+        logo: "./assets/competitor-a.svg"
+        winner: false
+        items:
+          - text: "Object detection"
+            kind: "yes"
+          - text: "Retail-trained models"
+            kind: "no"
+          - text: "Multi-store dashboard"
+            kind: "no"
+          - text: "Edge-capable"
+            kind: "no"
+          - text: "Privacy by design"
+            kind: "warn"
+            detail: "data goes to cloud"
+          - text: "Install per store"
+            kind: "warn"
+            detail: "weeks of integration"
+      - name: "Incumbent Retail CV"
+        logo: "./assets/competitor-b.svg"
+        winner: false
+        items:
+          - text: "Object detection"
+            kind: "yes"
+          - text: "Retail-trained models"
+            kind: "yes"
+          - text: "Multi-store dashboard"
+            kind: "yes"
+          - text: "Edge-capable"
+            kind: "no"
+          - text: "Privacy by design"
+            kind: "warn"
+            detail: "cloud-first"
+          - text: "Install per store"
+            kind: "warn"
+            detail: "≥ 2 weeks"
+      - name: "Acme Vision"
+        logo: "./assets/logo.svg"
+        winner: true
+        items:
+          - text: "Object detection"
+            kind: "yes"
+          - text: "Retail-trained models"
+            kind: "yes"
+          - text: "Multi-store dashboard"
+            kind: "yes"
+          - text: "Edge-capable & offline"
+            kind: "yes"
+          - text: "Zero face data leaves store"
+            kind: "yes"
+          - text: "Install per store"
+            kind: "yes"
+            detail: "under 30 min"
+
+  - type: solves
+    id: s6
+    classes:
+      - slide-light
+    label: "What we solve"
+    title: "Four chronic pains for store ops"
+    cards:
+      - problem: "Shelf-outs go unseen"
+        answer: "Real-time alerts to the right associate"
+        icon: grid
+      - problem: "No ops staff to install"
+        answer: "Plug & play edge box, sub-30-min setup"
+        icon: sync
+      - problem: "Cost per store too high"
+        answer: "Pay-per-store, no upfront capex"
+        icon: clock
+      - problem: "Privacy & compliance pushback"
+        answer: "GDPR-ready by design — no face data exits"
+        icon: shield
+    insight: "Built for retail ops teams, not data scientists."
+
+  - type: options
+    id: s7
+    classes:
+      - slide-light
+    label: "What's next"
+    title: "Three ways to start"
+    plans:
+      - tier: "Pilot"
+        title: "Try it in 1 store"
+        price: "Free — 3 months"
+        note: "Edge box on us, no commitment"
+        features:
+          - "1 store · 1 use case"
+          - "Setup & training included"
+          - "Cancel anytime"
+      - tier: "Growth"
+        title: "Scale across your fleet"
+        price: "$499 / store / month"
+        regular_price: "$799"
+        note: "Annual commitment — recommended"
+        highlight: true
+        features:
+          - "Unlimited stores, unlimited use cases"
+          - "Real-time alerts via SMS, Slack, email"
+          - "Quarterly business review with our team"
+          - "API access for your own dashboards"
+      - tier: "Enterprise"
+        title: "Custom deployment"
+        price: "Contact us"
+        note: "500+ stores"
+        features:
+          - "Dedicated customer success manager"
+          - "On-prem deployment option"
+          - "SLA, custom training, white-label"
+          - "Volume pricing"
+
+  - type: closing
+    id: s8
+    classes:
+      - excel-grid
+    label: "Q & A"
+    title: "How could this work<br>for your stores?"
+    contact_label: "Reach out after this call"
