@@ -430,35 +430,6 @@ def render_chart_table(chart)
   HTML
 end
 
-def render_chart_bars(chart)
-  bars  = chart.fetch('bars')
-  max_v = bars.map { |b| b.fetch('value').to_f.abs }.max.to_f
-  unit  = chart['unit'] || ''
-  title_html = chart['title'] ? %(<div class="dv-chart-title">#{h(chart['title'])}</div>) : ''
-
-  items = bars.map do |bar|
-    pct   = max_v > 0 ? (bar.fetch('value').to_f.abs / max_v * 100).round(1) : 0
-    color = chart_color(bar['tone'])
-    val_label = "#{fmt_num(bar.fetch('value').to_f.abs)}#{unit}"
-    <<~HTML
-      <div class="dv-bar-row">
-        <span class="dv-bar-label">#{h(bar.fetch('label'))}</span>
-        <div class="dv-bar-track">
-          <div class="dv-bar-fill" style="--w:#{pct}%; background:#{color};"></div>
-        </div>
-        <span class="dv-bar-val" style="color:#{color};">#{h(val_label)}</span>
-      </div>
-    HTML
-  end.join
-
-  <<~HTML
-    <div class="dv-chart dv-bars-wrap">
-      #{title_html}
-      <div class="dv-bars">#{items}</div>
-    </div>
-  HTML
-end
-
 def render_chart_line(chart)
   points    = chart.fetch('points')
   vals      = points.map { |p| p.fetch('value').to_f }
@@ -603,7 +574,6 @@ def render_dataviz_slide(slide)
   charts_html = charts.map { |c|
     case c.fetch('kind')
     when 'table' then render_chart_table(c)
-    when 'bars'  then render_chart_bars(c)
     when 'line'  then render_chart_line(c)
     when 'share' then render_chart_share(c)
     else raise "Unknown chart kind: #{c.fetch('kind')}"

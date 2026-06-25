@@ -276,7 +276,7 @@ Financial data visualization slide. Contains 1–4 charts arranged in a flex row
   charts:
     - kind: table
       ...
-    - kind: bars
+    - kind: line
       ...
 ```
 
@@ -300,24 +300,6 @@ P&L-style table with styled row variants.
 ```
 
 `style` values (all **optional**): `subtotal` (bold, separator line), `total` (accent color, double border), `muted` (italic, dimmed). Omit for a plain row.
-
----
-
-### `kind: bars`
-
-Horizontal bar chart. Bar widths are normalized to the largest value.
-
-```yaml
-- kind: bars
-  title: "Croissance du CA"   # optional
-  unit: "K€"                  # optional, appended to value labels
-  bars:
-    - { label: "2026", value: 36,    tone: muted }
-    - { label: "2027", value: 2544,  tone: neutral }
-    - { label: "2028", value: 11275, tone: gold }
-```
-
-`tone` values: `gold` (accent), `neutral` (default text color), `muted` (dimmed). Bars animate in on scroll.
 
 ---
 

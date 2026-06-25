@@ -1325,50 +1325,6 @@ body.on-light-slide .nav-btn:hover {
   font-style: italic;
 }
 
-/* -- Bars ------------------------------------------------------------------ */
-
-.dv-bars {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.5rem, 1vw, 0.85rem);
-}
-
-.dv-bar-row {
-  display: grid;
-  grid-template-columns: clamp(50px, 8vw, 72px) 1fr clamp(52px, 8vw, 80px);
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.dv-bar-label {
-  font-family: var(--font-label);
-  font-size: var(--sz-lbl);
-  color: var(--txt-3);
-  text-align: right;
-}
-
-.dv-bar-track {
-  height: clamp(10px, 1.4vw, 16px);
-  background: var(--bdr);
-  border-radius: 100px;
-  overflow: hidden;
-}
-
-.dv-bar-fill {
-  height: 100%;
-  width: 0;
-  border-radius: 100px;
-  transition: width 1.1s var(--ease-expo);
-}
-
-.slide.visible .dv-bar-fill { width: var(--w); }
-
-.dv-bar-val {
-  font-family: var(--font-numeric);
-  font-size: var(--sz-sm);
-  font-weight: 500;
-}
-
 /* -- Line ------------------------------------------------------------------ */
 
 .dv-line-svg {
@@ -1422,7 +1378,11 @@ body.on-light-slide .nav-btn:hover {
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
+
+.dv-line-point:hover .dv-line-val { opacity: 1; }
 
 .dv-line-xlabel {
   fill: var(--txt-3);
